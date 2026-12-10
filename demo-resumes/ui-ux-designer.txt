@@ -1,0 +1,26 @@
+Meera Iyer
+Email: meera.iyer@example.com
+Phone: +91 98450 77889
+Location: Mumbai, India
+
+SUMMARY
+UI/UX & Interaction Designer with 4 years of experience crafting intuitive, accessible digital products across web and mobile. Skilled in user research, wireframing, interactive prototyping, design systems, and usability testing.
+
+SKILLS
+Figma, FigJam, Adobe XD, Sketch, Prototyping, Wireframing, Design Systems, User Research, Usability Testing, Information Architecture, Interaction Design, Accessibility (WCAG), HTML, CSS, Maze, Notion
+
+EXPERIENCE
+Senior UI/UX Designer — CraftFlow Studio (2022 – Present)
+- Led end-to-end UX research and interface redesign for a B2B SaaS analytics platform, increasing task completion rate from 71% to 94%.
+- Built and maintained a multi-brand Figma design system with 180+ accessible components, design tokens, and developer handoff specs.
+- Conducted 40+ moderated usability tests and synthesized journey maps to streamline onboarding flows.
+
+UI/UX Designer — NovaApps Digital (2020 – 2022)
+- Designed mobile-first fintech and healthcare applications, collaborating closely with React and Flutter engineers.
+
+PROJECTS
+- ClearCare Mobile: Telemedicine appointment and prescription UX case study with interactive Figma prototype.
+- TokenKit: Accessibility-first color contrast and typography token starter kit for Figma.
+
+EDUCATION
+B.Des in Interaction Design — IDC School of Design, IIT Bombay (2016 – 2020)

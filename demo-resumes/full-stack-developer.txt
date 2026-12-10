@@ -1,0 +1,26 @@
+Rohan Kulkarni
+Email: rohan.kulkarni@example.com
+Phone: +91 97654 32109
+Location: Pune, India
+
+SUMMARY
+Full Stack Developer with 3.5 years of experience shipping end-to-end SaaS products using React, Next.js, TypeScript, Node.js, and PostgreSQL. Experienced in owning features from database schema design to polished frontend interfaces and cloud deployment.
+
+SKILLS
+TypeScript, JavaScript, React, Next.js, Node.js, Express, Prisma, PostgreSQL, MongoDB, Redis, Tailwind CSS, Docker, AWS, Vercel, GitHub Actions, REST APIs, GraphQL, Jest
+
+EXPERIENCE
+Full Stack Engineer — LaunchPad SaaS (2022 – Present)
+- Led end-to-end delivery of a multi-tenant billing and team workspace platform using Next.js, TypeScript, Prisma, and PostgreSQL.
+- Built REST and GraphQL APIs with role-based access control, Stripe webhooks, and automated integration tests.
+- Reduced production incidents by 40% by adding end-to-end Playwright smoke checks and structured error monitoring.
+
+Junior Full Stack Developer — WebForge Studio (2021 – 2022)
+- Built client portals with React, Node.js, Express, and MongoDB, integrating third-party OAuth and S3 file uploads.
+
+PROJECTS
+- TaskSync: Real-time kanban project tracker with Next.js, WebSockets, and PostgreSQL.
+- DevDocs AI: Full-stack semantic documentation search app with Node.js and vector embeddings.
+
+EDUCATION
+B.Tech in Computer Engineering — COEP Technological University (2017 – 2021)

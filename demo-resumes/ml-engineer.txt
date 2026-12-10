@@ -1,0 +1,26 @@
+Kabir Verma
+Email: kabir.verma@example.com
+Phone: +91 98100 55667
+Location: Noida, India
+
+SUMMARY
+Machine Learning Engineer with 3+ years of experience building, fine-tuning, and deploying NLP, computer vision, and LLM-powered systems in production with low-latency inference and robust MLOps pipelines.
+
+SKILLS
+Python, PyTorch, TensorFlow, Hugging Face Transformers, LangChain, vLLM, ONNX, Triton Inference Server, FastAPI, Docker, Kubernetes, MLflow, Weights & Biases, AWS SageMaker, CUDA, Vector Databases, FAISS, Git
+
+EXPERIENCE
+Machine Learning Engineer — NeuralEdge AI (2022 – Present)
+- Built a retrieval-augmented generation (RAG) and document extraction pipeline using Hugging Face embeddings, FAISS, and FastAPI, serving 50k+ daily queries.
+- Reduced LLM inference latency by 55% using vLLM, quantized weights, and batched GPU serving on Kubernetes.
+- Implemented automated model evaluation, drift monitoring, and CI/CD retraining workflows with MLflow.
+
+ML Research Intern / Junior Engineer — VisionWorks AI (2021 – 2022)
+- Trained and exported YOLOv8 object detection models to ONNX Runtime for real-time edge video analytics.
+
+PROJECTS
+- ResumeMatcher: Transformer-based semantic skill extraction and role classification API using PyTorch and FastAPI.
+- VoiceEval: Speech-to-text transcription and answer scoring microservice using Whisper and sentence-transformers.
+
+EDUCATION
+B.Tech in Artificial Intelligence & Data Science — IIIT Delhi (2017 – 2021)

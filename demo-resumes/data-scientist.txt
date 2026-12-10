@@ -1,0 +1,26 @@
+Ananya Sharma
+Email: ananya.sharma@example.com
+Phone: +91 99112 23344
+Location: Gurugram, India
+
+SUMMARY
+Data Scientist with 3 years of experience turning large-scale behavioral and transactional datasets into actionable business insights, predictive models, and A/B experimentation frameworks.
+
+SKILLS
+Python, SQL, R, Pandas, NumPy, Scikit-learn, XGBoost, LightGBM, PyTorch, Statsmodels, Tableau, Power BI, Apache Spark, BigQuery, Airflow, A/B Testing, Hypothesis Testing, Git
+
+EXPERIENCE
+Data Scientist — RetailPulse Analytics (2023 – Present)
+- Built customer churn prediction and lifetime value (LTV) models using XGBoost and LightGBM, improving retention campaign ROI by 22%.
+- Designed and analyzed 30+ randomized A/B experiments for pricing and recommendation funnels using Bayesian and frequentist methods.
+- Automated daily feature pipelines in SQL, Python, and Apache Airflow over BigQuery datasets.
+
+Data Analyst — FinSight Advisors (2021 – 2023)
+- Created executive KPI dashboards in Tableau and automated anomaly detection scripts in Python.
+
+PROJECTS
+- CreditRisk Scorer: End-to-end credit default prediction pipeline with SHAP explainability and Streamlit dashboard.
+- DemandCast: Multi-horizon retail demand forecasting using Prophet and LightGBM.
+
+EDUCATION
+M.Sc. in Data Science — Chennai Mathematical Institute (2019 – 2021)

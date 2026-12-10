@@ -1,0 +1,27 @@
+Priya Nair
+Email: priya.nair@example.com
+Phone: +91 98201 11223
+Location: Hyderabad, India
+
+SUMMARY
+Backend Developer with 4 years of experience designing scalable microservices, distributed APIs, and high-throughput data pipelines in Node.js, Python, and Go. Focused on reliability, database optimization, and cloud-native deployments.
+
+SKILLS
+Node.js, Express, NestJS, Python, FastAPI, Go, PostgreSQL, MongoDB, Redis, Apache Kafka, Docker, Kubernetes, AWS, Terraform, REST, gRPC, Microservices, CI/CD, Git
+
+EXPERIENCE
+Backend Engineer — CloudScale Systems (2022 – Present)
+- Designed and scaled event-driven order processing microservices using Node.js, Kafka, and PostgreSQL, handling 12,000+ requests per minute.
+- Reduced p95 API latency by 48% by introducing Redis caching, query indexing, and connection pooling.
+- Implemented OAuth2/JWT authentication, rate limiting, and structured observability with Prometheus and Grafana.
+
+Software Engineer — FinCore Tech (2020 – 2022)
+- Built Python FastAPI services for automated invoice reconciliation and webhook delivery with exponential backoff retries.
+- Containerized legacy services with Docker and automated CI/CD pipelines on GitHub Actions and AWS ECS.
+
+PROJECTS
+- RateGuard: Distributed sliding-window rate limiter backed by Redis Lua scripts.
+- QueueFlow: Lightweight job queue worker in Go with dead-letter queue support.
+
+EDUCATION
+B.E. in Information Technology — Pune Institute of Computer Technology (2016 – 2020)

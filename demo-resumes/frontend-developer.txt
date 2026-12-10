@@ -1,0 +1,27 @@
+Aarav Mehta
+Email: aarav.mehta@example.com
+Phone: +91 98765 43210
+Location: Bengaluru, India
+
+SUMMARY
+Frontend Developer with 3+ years of experience building responsive, accessible, high-performance web applications using React, Next.js, TypeScript, and Tailwind CSS. Passionate about design systems, Core Web Vitals optimization, and clean component architecture.
+
+SKILLS
+JavaScript, TypeScript, React, Next.js, HTML5, CSS3, Tailwind CSS, Redux Toolkit, React Query, GraphQL, REST APIs, Jest, Playwright, Webpack, Vite, Git, Figma
+
+EXPERIENCE
+Senior Frontend Developer — PixelCraft Labs (2023 – Present)
+- Architected a modular component library in React and TypeScript used across 4 customer-facing dashboards, reducing UI development time by 35%.
+- Improved Largest Contentful Paint (LCP) from 3.4s to 1.6s using Next.js App Router, code splitting, and image optimization.
+- Built real-time collaborative data tables with virtualized scrolling for 50,000+ rows.
+
+Frontend Developer — BrightWave Digital (2021 – 2023)
+- Developed responsive e-commerce storefronts with React, Redux Toolkit, and Stripe Checkout.
+- Implemented WCAG 2.1 AA accessibility compliance and automated Playwright end-to-end tests.
+
+PROJECTS
+- DesignSystem UI: Open-source accessible React + Tailwind component kit with Storybook documentation.
+- PulseMetrics: Real-time WebSocket analytics dashboard built with Next.js and Recharts.
+
+EDUCATION
+B.Tech in Computer Science — NIT Surathkal (2017 – 2021)
