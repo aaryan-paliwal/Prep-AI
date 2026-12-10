@@ -4,10 +4,60 @@
 @custom-variant dark (&:is(.dark *));
 
 /* =========================================================
-BLACK + PURPLE THEME
+LIGHT + DARK PURPLE THEME
 ========================================================= */
 
 :root {
+color-scheme: light;
+
+--background: oklch(0.985 0.004 270);
+--foreground: oklch(0.145 0.02 270);
+
+--card: oklch(1 0 0);
+--card-foreground: oklch(0.145 0.02 270);
+
+--popover: oklch(1 0 0);
+--popover-foreground: oklch(0.145 0.02 270);
+
+--primary: oklch(0.55 0.22 292);
+--primary-foreground: oklch(0.985 0 0);
+--primary-glow: oklch(0.55 0.22 292 / 22%);
+
+--secondary: oklch(0.945 0.012 270);
+--secondary-foreground: oklch(0.2 0.02 270);
+
+--muted: oklch(0.945 0.012 270);
+--muted-foreground: oklch(0.46 0.02 270);
+
+--accent: oklch(0.945 0.015 280);
+--accent-foreground: oklch(0.2 0.02 270);
+
+--destructive: oklch(0.58 0.22 25);
+--destructive-foreground: oklch(0.985 0 0);
+
+--border: oklch(0.89 0.01 270);
+--input: oklch(0.89 0.01 270);
+--ring: oklch(0.55 0.22 292);
+
+--radius: 0.75rem;
+
+--chart-1: oklch(0.488 0.243 264.376);
+--chart-2: oklch(0.62 0.17 162.48);
+--chart-3: oklch(0.68 0.188 70.08);
+--chart-4: oklch(0.58 0.24 303.9);
+--chart-5: oklch(0.6 0.22 16.439);
+
+--sidebar: oklch(0.985 0.004 270);
+--sidebar-foreground: oklch(0.145 0.02 270);
+--sidebar-primary: oklch(0.55 0.22 292);
+--sidebar-primary-foreground: oklch(0.985 0 0);
+--sidebar-accent: oklch(0.945 0.012 270);
+--sidebar-accent-foreground: oklch(0.145 0.02 270);
+--sidebar-border: oklch(0.89 0.01 270);
+--sidebar-ring: oklch(0.55 0.22 292);
+}
+
+.dark {
 color-scheme: dark;
 
 --background: oklch(0.105 0.018 270);
@@ -55,6 +105,36 @@ color-scheme: dark;
 --sidebar-accent-foreground: oklch(0.94 0.012 270);
 --sidebar-border: oklch(1 0 0 / 11%);
 --sidebar-ring: oklch(0.72 0.18 292);
+}
+
+/* Light mode surface adaptation for landing sections */
+html:not(.dark) .landing-root .text-white:not(.bg-violet-600):not(.bg-violet-600 *) {
+  color: oklch(0.145 0.02 270);
+}
+html:not(.dark) .landing-root .text-zinc-300,
+html:not(.dark) .landing-root .text-zinc-400 {
+  color: oklch(0.42 0.02 270);
+}
+html:not(.dark) .landing-root .text-zinc-500 {
+  color: oklch(0.5 0.02 270);
+}
+html:not(.dark) .landing-root .bg-zinc-950,
+html:not(.dark) .landing-root .bg-zinc-950\/80,
+html:not(.dark) .landing-root .bg-zinc-950\/70,
+html:not(.dark) .landing-root .bg-zinc-950\/60,
+html:not(.dark) .landing-root .bg-zinc-950\/50,
+html:not(.dark) .landing-root .bg-zinc-950\/40,
+html:not(.dark) .landing-root .bg-zinc-900\/80,
+html:not(.dark) .landing-root .bg-zinc-900 {
+  background-color: oklch(1 0 0 / 92%);
+}
+html:not(.dark) .landing-root .bg-black {
+  background-color: oklch(0.96 0.008 270);
+}
+html:not(.dark) .landing-root .border-zinc-800,
+html:not(.dark) .landing-root .border-zinc-800\/80,
+html:not(.dark) .landing-root .border-zinc-900 {
+  border-color: oklch(0.88 0.012 270);
 }
 
 /* =========================================================
@@ -598,7 +678,7 @@ animation-iteration-count: 1 !important;
       rgba(139, 92, 246, 0.07),
       transparent 35%
     ),
-    #080808;
+    var(--background);
 }
 
 /* ---------------------------------------------------------
@@ -630,7 +710,7 @@ animation-iteration-count: 1 !important;
       rgba(139, 92, 246, 0.09),
       transparent 45%
     ),
-    #050505;
+    var(--background);
 }
 
 /* ---------------------------------------------------------

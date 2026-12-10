@@ -689,7 +689,7 @@ if (desktop) {
   return (
     <div
       ref={pageRef}
-      className="relative min-h-screen overflow-x-clip bg-background text-foreground"
+      className="landing-root relative min-h-screen overflow-x-clip bg-background text-foreground"
     >
 
        {/* =====================================================
