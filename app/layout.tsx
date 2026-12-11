@@ -9,12 +9,12 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { AmbientBackground } from "@/components/ambient-background"
 
 export const metadata: Metadata = {
-  title: "PrepAI AI Interview Assistant",
+  title: "Prep AI",
   description: "AI-powered resume analysis, mock interviews, and real-time answer evaluation.",
   icons: {
-    icon: "/logo.jpg",
-    shortcut: "/logo.jpg",
-    apple: "/logo.jpg",
+    icon: [{ url: "/logo.jpg?v=2", type: "image/jpeg" }],
+    shortcut: [{ url: "/logo.jpg?v=2", type: "image/jpeg" }],
+    apple: [{ url: "/logo.jpg?v=2", type: "image/jpeg" }],
   },
 }
 
