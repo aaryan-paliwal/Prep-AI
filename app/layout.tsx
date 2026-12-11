@@ -6,10 +6,16 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { AmbientBackground } from "@/components/ambient-background"
 
 export const metadata: Metadata = {
   title: "PrepAI AI Interview Assistant",
   description: "AI-powered resume analysis, mock interviews, and real-time answer evaluation.",
+  icons: {
+    icon: "/logo.jpg",
+    shortcut: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
 }
 
 export default function RootLayout({
@@ -27,7 +33,8 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <Suspense fallback={<div>Loading...</div>}>
-            {children}
+            <AmbientBackground />
+            <div className="relative z-10 min-h-screen">{children}</div>
             <Analytics />
           </Suspense>
         </ThemeProvider>

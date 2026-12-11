@@ -19,18 +19,18 @@ color-scheme: light;
 --popover: oklch(1 0 0);
 --popover-foreground: oklch(0.145 0.02 270);
 
---primary: oklch(0.55 0.22 292);
---primary-foreground: oklch(0.985 0 0);
---primary-glow: oklch(0.55 0.22 292 / 22%);
+--primary: oklch(0.63 0.19 292);
+--primary-foreground: oklch(0.99 0 0);
+--primary-glow: oklch(0.63 0.19 292 / 22%);
 
---secondary: oklch(0.945 0.012 270);
---secondary-foreground: oklch(0.2 0.02 270);
+--secondary: oklch(0.945 0.024 275);
+--secondary-foreground: oklch(0.24 0.04 275);
 
---muted: oklch(0.945 0.012 270);
+--muted: oklch(0.95 0.012 270);
 --muted-foreground: oklch(0.46 0.02 270);
 
---accent: oklch(0.945 0.015 280);
---accent-foreground: oklch(0.2 0.02 270);
+--accent: oklch(0.94 0.028 275);
+--accent-foreground: oklch(0.24 0.04 275);
 
 --destructive: oklch(0.58 0.22 25);
 --destructive-foreground: oklch(0.985 0 0);
@@ -108,7 +108,7 @@ color-scheme: dark;
 }
 
 /* Light mode surface adaptation for landing sections */
-html:not(.dark) .landing-root .text-white:not(.bg-violet-600):not(.bg-violet-600 *) {
+html:not(.dark) .landing-root .text-white:not(.bg-violet-600):not(.bg-violet-600 *):not(.bg-violet-500):not(.bg-violet-500 *) {
   color: oklch(0.145 0.02 270);
 }
 html:not(.dark) .landing-root .text-zinc-300,
@@ -125,16 +125,20 @@ html:not(.dark) .landing-root .bg-zinc-950\/60,
 html:not(.dark) .landing-root .bg-zinc-950\/50,
 html:not(.dark) .landing-root .bg-zinc-950\/40,
 html:not(.dark) .landing-root .bg-zinc-900\/80,
+html:not(.dark) .landing-root .bg-zinc-900\/60,
+html:not(.dark) .landing-root .bg-zinc-900\/50,
+html:not(.dark) .landing-root .bg-zinc-900\/40,
 html:not(.dark) .landing-root .bg-zinc-900 {
-  background-color: oklch(1 0 0 / 92%);
+  background-color: oklch(0.99 0.002 270 / 95%);
 }
 html:not(.dark) .landing-root .bg-black {
-  background-color: oklch(0.96 0.008 270);
+  background-color: oklch(0.965 0.006 270);
 }
 html:not(.dark) .landing-root .border-zinc-800,
 html:not(.dark) .landing-root .border-zinc-800\/80,
+html:not(.dark) .landing-root .border-zinc-700,
 html:not(.dark) .landing-root .border-zinc-900 {
-  border-color: oklch(0.88 0.012 270);
+  border-color: oklch(0.89 0.012 270);
 }
 
 /* =========================================================

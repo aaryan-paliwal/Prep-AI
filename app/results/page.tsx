@@ -33,6 +33,7 @@ import { interviewDB } from "@/lib/storage"
 import type { Interview } from "@/models/Interview"
 
 import { QuestionCard } from "@/components/QuestionCard"
+import { BrandHeader } from "@/components/brand-header"
 
 // ============================================================
 // PAGE
@@ -221,53 +222,8 @@ export default function ResultsPage() {
   // ==========================================================
 
   return (
-    <main className="min-h-screen bg-background">
-
-      {/* ======================================================
-          TOP NAV
-      ====================================================== */}
-
-      <header className="sticky top-0 z-50 border-b bg-background/85 backdrop-blur-xl">
-
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() =>
-              router.push("/")
-            }
-            className="-ml-2 gap-2"
-          >
-            <ArrowLeft className="h-4 w-4" />
-
-            <span className="hidden sm:inline">
-              Home
-            </span>
-          </Button>
-
-          <div className="flex items-center gap-2">
-
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Brain className="h-4 w-4" />
-            </div>
-
-            <span className="text-sm font-semibold">
-              PrepAI
-            </span>
-
-          </div>
-
-          <Badge
-            variant="secondary"
-            className="rounded-full"
-          >
-            Results
-          </Badge>
-
-        </div>
-
-      </header>
+    <main className="min-h-screen bg-transparent pt-16">
+      <BrandHeader />
 
       {/* ======================================================
           HERO
@@ -304,7 +260,7 @@ export default function ResultsPage() {
             <h1 className="text-3xl font-bold tracking-tight sm:text-5xl">
 
               Your interview
-              <span className="text-primary">
+              <span className="text-sky-500">
                 {" "}results
               </span>
 
@@ -326,7 +282,7 @@ export default function ResultsPage() {
 
           <div className="mx-auto mt-10 max-w-5xl">
 
-            <div className="relative overflow-hidden rounded-3xl border bg-background/80 shadow-xl shadow-primary/5 backdrop-blur">
+            <div className="relative overflow-hidden rounded-3xl border border-white/30 bg-card/65 shadow-[0_8px_32px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
 
               <div className="grid lg:grid-cols-[360px_1fr]">
 
@@ -596,7 +552,7 @@ export default function ResultsPage() {
             <Sparkles className="h-4 w-4 text-primary" />
 
             <h2 className="text-xl font-bold">
-              Performance insights
+              Performance <span className="text-sky-500">insights</span>
             </h2>
 
           </div>
@@ -612,7 +568,7 @@ export default function ResultsPage() {
 
           {/* STRENGTH */}
 
-          <div className="group rounded-2xl border bg-background p-6 transition-all hover:shadow-lg hover:shadow-primary/5">
+          <div className="group rounded-2xl border border-white/30 bg-card/65 p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl transition-all hover:shadow-lg hover:shadow-primary/5 dark:border-white/10">
 
             <div className="flex items-start gap-4">
 
@@ -665,7 +621,7 @@ export default function ResultsPage() {
 
           {/* IMPROVEMENT */}
 
-          <div className="group rounded-2xl border bg-background p-6 transition-all hover:shadow-lg hover:shadow-primary/5">
+          <div className="group rounded-2xl border border-white/30 bg-card/65 p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl transition-all hover:shadow-lg hover:shadow-primary/5 dark:border-white/10">
 
             <div className="flex items-start gap-4">
 
@@ -737,7 +693,7 @@ export default function ResultsPage() {
                 <BarChart3 className="h-5 w-5 text-primary" />
 
                 <h2 className="text-xl font-bold">
-                  Question breakdown
+                  Question <span className="text-sky-500">breakdown</span>
                 </h2>
 
               </div>
@@ -763,7 +719,7 @@ export default function ResultsPage() {
               (question, index) => (
                 <div
                   key={question.id}
-                  className="rounded-2xl border bg-background p-1 shadow-sm transition-all hover:shadow-md"
+                  className="rounded-2xl border border-white/30 bg-card/45 p-1 shadow-sm backdrop-blur-xl transition-all hover:shadow-md dark:border-white/10"
                 >
 
                   <QuestionCard
@@ -794,7 +750,7 @@ export default function ResultsPage() {
           </div>
 
           <h2 className="mt-5 text-2xl font-bold">
-            Keep improving your interview skills
+            Keep improving your <span className="text-sky-500">interview skills</span>
           </h2>
 
           <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-muted-foreground">
@@ -843,7 +799,9 @@ export default function ResultsPage() {
 
           <div className="flex items-center gap-2">
 
-            <Brain className="h-3.5 w-3.5" />
+            <div className="flex h-5 w-5 items-center justify-center overflow-hidden rounded border border-border/80 bg-white">
+              <img src="/logo.jpg" alt="PrepAI" className="h-full w-full object-cover" />
+            </div>
 
             <span>
               PrepAI Practice

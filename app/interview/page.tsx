@@ -1676,8 +1676,11 @@ export default function InterviewPage() {
     return (
       <main className="flex min-h-screen items-center justify-center p-6">
         <div className="text-center">
+          <div className="mx-auto mb-4 flex size-12 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-white shadow-sm">
+            <img src="/logo.jpg" alt="PrepAI" className="size-full object-cover" />
+          </div>
           <h1 className="text-xl font-semibold">
-            Preparing your interview...
+            Preparing your <span className="text-sky-500">interview...</span>
           </h1>
 
           <p className="mt-2 text-muted-foreground">
@@ -1703,8 +1706,11 @@ export default function InterviewPage() {
     return (
       <main className="flex min-h-screen items-center justify-center p-6">
         <div className="max-w-lg text-center">
+          <div className="mx-auto mb-4 flex size-12 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-white shadow-sm">
+            <img src="/logo.jpg" alt="PrepAI" className="size-full object-cover" />
+          </div>
           <h1 className="text-xl font-semibold">
-            Unable to start interview
+            Unable to start <span className="text-sky-500">interview</span>
           </h1>
 
           <p className="mt-3 text-destructive">
@@ -1736,7 +1742,7 @@ export default function InterviewPage() {
       "completed"
   ) {
     return (
-      <main className="min-h-screen">
+      <main className="min-h-dvh lg:h-dvh lg:overflow-hidden">
         <PracticeSession
           interview={
             interview
@@ -1797,6 +1803,34 @@ export default function InterviewPage() {
           onNextQuestion={
             handleNextQuestion
           }
+
+          onBack={() => {
+            if (typeof window !== "undefined" && window.speechSynthesis) {
+              window.speechSynthesis.cancel()
+            }
+            setIsSpeaking(false)
+            setIsRecording(false)
+            router.push("/interview/analysis")
+          }}
+
+          onEndInterview={() => {
+            if (typeof window !== "undefined" && window.speechSynthesis) {
+              window.speechSynthesis.cancel()
+            }
+            setIsSpeaking(false)
+            setIsRecording(false)
+            const active = interviewRef.current || interview
+            if (active) {
+              interviewDB.update(active.id, {
+                ...active,
+                status: "completed",
+                completedAt: new Date().toISOString(),
+              })
+              router.push(`/results?interviewId=${active.id}`)
+            } else {
+              router.push("/dashboard")
+            }
+          }}
         />
       </main>
     )
@@ -1809,8 +1843,11 @@ export default function InterviewPage() {
   return (
     <main className="flex min-h-screen items-center justify-center p-6">
       <div className="text-center">
+        <div className="mx-auto mb-4 flex size-12 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-white shadow-sm">
+          <img src="/logo.jpg" alt="PrepAI" className="size-full object-cover" />
+        </div>
         <h1 className="text-xl font-semibold">
-          Interview completed
+          Interview <span className="text-sky-500">completed</span>
         </h1>
 
         <p className="mt-2 text-muted-foreground">

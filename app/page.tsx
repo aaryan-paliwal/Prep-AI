@@ -40,8 +40,8 @@ gsap.registerPlugin(ScrollTrigger)
 function Brand() {
   return (
     <div className="flex items-center gap-2">
-      <div className="flex size-7 items-center justify-center rounded-lg border border-violet-500/20 bg-violet-500/10">
-        <Sparkles className="size-3.5 text-violet-400" />
+      <div className="flex size-7 items-center justify-center overflow-hidden rounded-lg border border-border/80 bg-white shadow-sm">
+        <img src="/logo.jpg" alt="PrepAI" className="size-full object-cover" />
       </div>
 
       <span className="text-lg font-semibold tracking-[-0.04em] text-white">
@@ -689,7 +689,7 @@ if (desktop) {
   return (
     <div
       ref={pageRef}
-      className="landing-root relative min-h-screen overflow-x-clip bg-background text-foreground"
+      className="landing-root relative min-h-screen overflow-x-clip bg-transparent text-foreground"
     >
 
        {/* =====================================================
@@ -722,28 +722,13 @@ if (desktop) {
       />
 
       {/* =====================================================
-          BACKGROUND
+          PARTICLES
       ===================================================== */}
 
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0"
       >
-        {/* Grid */}
-        <div className="grid-mask absolute inset-0 opacity-[0.09] [background-image:linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:64px_64px]" />
-
-        {/* Noise */}
-        <div className="noise absolute inset-0 opacity-60" />
-
-        {/* Aurora */}
-        <div className="aurora aurora-one absolute left-[10%] top-[10%] size-[500px] rounded-full bg-violet-700/[0.07]" />
-
-        <div className="aurora aurora-two absolute right-[5%] top-[35%] size-[450px] rounded-full bg-fuchsia-600/[0.045]" />
-
-        {/* Floating orb */}
-        <div className="floating-orb absolute right-[5%] top-[25%] size-40 rounded-full bg-fuchsia-500/[0.05] blur-[80px]" />
-
-        {/* Particles */}
         <Particles />
       </div>
 
@@ -770,29 +755,16 @@ if (desktop) {
 
             <div className="relative z-10">
 
-              <div className="hero-badge mb-7 inline-flex items-center gap-2 rounded-full border border-violet-500/20 bg-violet-500/[0.06] px-3.5 py-1.5 text-xs text-violet-300 backdrop-blur-xl">
-                <span className="relative flex size-2">
-                  <span className="pulse-ring absolute inset-0 rounded-full bg-violet-400" />
-
-                  <span className="relative size-2 rounded-full bg-violet-400 shadow-[0_0_12px_rgba(139,92,246,1)]" />
-                </span>
-
-                AI-powered interview practice
-
-                <span className="ml-1 rounded-full bg-violet-500/10 px-2 py-0.5 text-[9px] text-violet-400">
-                  LIVE
-                </span>
-              </div>
-
-              <h1 className="hero-title glow-text max-w-3xl text-balance text-5xl font-semibold leading-[0.95] tracking-[-0.07em] sm:text-6xl lg:text-8xl">
+              <h1 className="hero-title max-w-3xl text-balance text-5xl font-semibold leading-[0.95] tracking-[-0.07em] sm:text-6xl lg:text-8xl">
                 Practice the
 
-                <span className="block text-zinc-600">
+                <span className="block text-muted-foreground">
                   interview.
                 </span>
 
-                <span className="mt-2 block bg-gradient-to-r from-violet-300 via-violet-500 to-fuchsia-400 bg-clip-text text-transparent">
-                  Master the signal.
+                <span className="mt-2 block">
+                  Master the{" "}
+                  <span className="text-sky-500">signal.</span>
                 </span>
               </h1>
 
@@ -808,7 +780,7 @@ if (desktop) {
               <div className="hero-actions mt-9 flex flex-wrap gap-3">
                 <MagneticButton
                   onClick={startInterview}
-                  className="group flex items-center gap-3 rounded-full bg-violet-600 px-7 py-4 text-sm font-semibold text-white shadow-[0_0_40px_rgba(139,92,246,0.3)] transition hover:bg-violet-500"
+                  className="group flex items-center gap-3 rounded-full bg-violet-500 px-7 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-400"
                 >
                   <Zap className="size-4" />
 
@@ -819,7 +791,7 @@ if (desktop) {
 
                 <a
                   href="#how"
-                  className="flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-950/60 px-6 py-4 text-sm text-zinc-300 backdrop-blur-xl transition hover:border-violet-500/30 hover:bg-violet-500/[0.04] hover:text-white"
+                  className="flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50/90 px-6 py-4 text-sm font-medium text-indigo-700 transition hover:bg-indigo-100 dark:border-zinc-800 dark:bg-zinc-950/60 dark:text-zinc-300 dark:hover:border-violet-500/30 dark:hover:text-white"
                 >
                   <Play className="size-4 fill-current" />
 
@@ -839,7 +811,7 @@ if (desktop) {
                     key={item}
                     className="flex items-center gap-2"
                   >
-                    <Check className="size-3.5 text-violet-400" />
+                    <Check className="size-3.5 text-sky-500" />
 
                     {item}
                   </span>
@@ -853,10 +825,10 @@ if (desktop) {
 
               {/* Floating Signal Badge */}
 
-              <div className="absolute -right-8 -top-10 z-30 rounded-2xl border border-violet-500/20 bg-[#0b0b0b]/90 p-4 shadow-2xl backdrop-blur-xl">
+              <div className="absolute -right-8 -top-10 z-30 rounded-2xl border border-slate-200/90 bg-white/95 p-4 shadow-xl backdrop-blur-xl dark:border-violet-500/20 dark:bg-[#0b0b0b]/90 dark:shadow-2xl">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-9 items-center justify-center rounded-xl bg-violet-500/10">
-                    <Activity className="size-4 text-violet-400" />
+                  <div className="flex size-9 items-center justify-center rounded-xl bg-sky-500/10">
+                    <Activity className="size-4 text-sky-500" />
                   </div>
 
                   <div>
@@ -873,7 +845,7 @@ if (desktop) {
 
               {/* Main Card */}
 
-              <div className="card-glow relative overflow-hidden rounded-[2rem] border border-zinc-800 bg-[#090909]/95 p-6 shadow-[0_40px_120px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+              <div className="card-glow relative overflow-hidden rounded-[2rem] border border-slate-200/90 bg-white/95 p-6 shadow-[0_25px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-zinc-800 dark:bg-[#090909]/95 dark:shadow-[0_40px_120px_rgba(0,0,0,0.6)]">
 
                 <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-violet-500/10 to-transparent" />
 
@@ -906,7 +878,9 @@ if (desktop) {
 
                 <div className="relative rounded-2xl border border-zinc-800 bg-zinc-950 p-5">
                   <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-violet-400">
-                    <Sparkles className="size-3" />
+                    <div className="flex size-4 items-center justify-center overflow-hidden rounded border border-border/80 bg-white">
+                      <img src="/logo.jpg" alt="PrepAI" className="size-full object-cover" />
+                    </div>
 
                     PrepAI
 
@@ -944,7 +918,7 @@ if (desktop) {
                   ].map(([label, value]) => (
                     <div
                       key={label}
-                      className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-3 transition hover:border-violet-500/20 hover:bg-violet-500/[0.04]"
+                      className="rounded-xl border border-slate-200 bg-slate-50 p-3 transition hover:border-violet-500/30 hover:bg-violet-50/50 dark:border-zinc-800 dark:bg-zinc-900/50 dark:hover:bg-violet-500/[0.04]"
                     >
                       <p className="text-[10px] text-zinc-500">
                         {label}
@@ -1011,7 +985,7 @@ if (desktop) {
               <h2 className="mt-4 text-4xl font-semibold tracking-[-0.055em] text-white sm:text-6xl">
                 A practice loop built around
 
-                <span className="text-zinc-600">
+                <span className="text-sky-500">
                   {" "}
                   real interviews.
                 </span>
@@ -1106,7 +1080,7 @@ if (desktop) {
                 <h2 className="mt-4 text-4xl font-semibold tracking-[-0.055em] text-white sm:text-6xl">
                   Your answer is more than
 
-                  <span className="text-zinc-600">
+                  <span className="text-sky-500">
                     {" "}
                     what you say.
                   </span>
@@ -1253,9 +1227,9 @@ if (desktop) {
                       ].map((item) => (
                         <div
                           key={item.label}
-                          className="group rounded-2xl border border-zinc-800 bg-zinc-900/50 px-3 py-4 text-center transition hover:-translate-y-1 hover:border-violet-500/30"
+                          className="group rounded-2xl border border-slate-200 bg-slate-50 px-3 py-4 text-center transition hover:-translate-y-1 hover:border-violet-500/30 dark:border-zinc-800 dark:bg-zinc-900/50"
                         >
-                          <p className="text-[9px] uppercase tracking-[0.12em] text-zinc-600">
+                          <p className="text-[9px] uppercase tracking-[0.12em] text-slate-500 dark:text-zinc-500">
                             {item.label}
                           </p>
 
@@ -1263,7 +1237,7 @@ if (desktop) {
                             {item.value}
                           </p>
 
-                          <div className="mx-auto mt-2 h-1 w-12 overflow-hidden rounded-full bg-zinc-800">
+                          <div className="mx-auto mt-2 h-1 w-12 overflow-hidden rounded-full bg-slate-200 dark:bg-zinc-800">
                             <div
                               className="h-full rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-500 transition-all duration-1000"
                               style={{
@@ -1300,7 +1274,7 @@ if (desktop) {
               <h2 className="mt-4 text-4xl font-semibold tracking-[-0.055em] text-white sm:text-6xl">
                 Practice with a system,
 
-                <span className="text-zinc-600">
+                <span className="text-sky-500">
                   {" "}
                   not a script.
                 </span>
@@ -1363,14 +1337,14 @@ if (desktop) {
 
           <div className="relative mx-auto max-w-3xl text-center">
 
-            <div className="mx-auto flex size-14 items-center justify-center rounded-2xl border border-violet-500/20 bg-violet-500/10 text-violet-400 shadow-[0_0_40px_rgba(139,92,246,0.15)]">
-              <Sparkles className="size-6" />
+            <div className="mx-auto flex size-14 items-center justify-center overflow-hidden rounded-2xl border border-border/80 bg-white shadow-[0_0_40px_rgba(14,165,233,0.18)]">
+              <img src="/logo.jpg" alt="PrepAI" className="size-full object-cover" />
             </div>
 
             <h2 className="mt-7 text-4xl font-semibold tracking-[-0.06em] text-white sm:text-7xl">
               Your next interview
 
-              <span className="block text-zinc-600">
+              <span className="block text-sky-500">
                 starts here.
               </span>
             </h2>

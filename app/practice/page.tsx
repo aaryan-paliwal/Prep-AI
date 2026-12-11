@@ -9,6 +9,8 @@ import React, {
 } from "react"
 
 import { useRouter } from "next/navigation"
+import Link from "next/link"
+import { BrandHeader } from "@/components/brand-header"
 
 import {
   authDB,
@@ -1230,11 +1232,9 @@ export default function PracticePage() {
 
   if (!started) {
     return (
-      <main className="min-h-screen bg-background">
+      <main className="min-h-screen bg-transparent pt-16">
+        <BrandHeader />
 
-      
-
-  
         {/* HERO */}
 
         <section className="relative overflow-hidden border-b">
@@ -1252,7 +1252,7 @@ export default function PracticePage() {
 
               <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
                 Practice interviews
-                <span className="block text-primary">
+                <span className="block text-sky-500">
                   like the real thing.
                 </span>
               </h1>
@@ -1309,7 +1309,7 @@ export default function PracticePage() {
 
                   <div>
                     <h2 className="text-xl font-semibold">
-                      Build your interview
+                      Build your <span className="text-sky-500">interview</span>
                     </h2>
 
                     <p className="text-sm text-muted-foreground">
@@ -1495,7 +1495,7 @@ export default function PracticePage() {
 
                   <div>
                     <h3 className="font-semibold">
-                      Your questions
+                      Your <span className="text-sky-500">questions</span>
                     </h3>
 
                     <p className="text-xs text-muted-foreground">
@@ -1875,9 +1875,8 @@ export default function PracticePage() {
         : 0
 
     return (
-      <main className="min-h-screen bg-background">
-
-  
+      <main className="min-h-screen bg-transparent pt-16">
+        <BrandHeader />
 
         <section className="relative flex min-h-[calc(100vh-64px)] items-center justify-center overflow-hidden px-4 py-16">
 
@@ -1894,7 +1893,7 @@ export default function PracticePage() {
             </p>
 
             <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-              Nice work.
+              Nice <span className="text-sky-500">work.</span>
             </h1>
 
             <p className="mx-auto mt-4 max-w-lg text-sm leading-6 text-muted-foreground">
@@ -2003,7 +2002,7 @@ export default function PracticePage() {
       : 0
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-transparent">
 
       {/* TOP BAR */}
 
@@ -2012,9 +2011,12 @@ export default function PracticePage() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
 
           {/* BRAND */}
-
-          
-
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg border border-border/80 bg-white shadow-sm">
+              <img src="/logo.jpg" alt="PrepAI" className="h-full w-full object-cover" />
+            </div>
+            <span className="text-sm font-semibold tracking-tight">PrepAI.</span>
+          </Link>
 
           {/* CENTER */}
 

@@ -10,7 +10,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { authDB } from "@/lib/db"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import { BrandHeader } from "@/components/brand-header"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -39,7 +40,8 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
+    <main className="min-h-screen flex items-center justify-center bg-transparent px-4 pt-16">
+      <BrandHeader />
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-1/4 left-1/4 size-96 rounded-full bg-primary/5 blur-3xl animate-pulse" />
         <div className="absolute bottom-1/4 right-1/4 size-96 rounded-full bg-accent/10 blur-3xl animate-pulse [animation-delay:1s]" />
@@ -47,10 +49,10 @@ export default function LoginPage() {
 
       <Card className="w-full max-w-md shadow-xl border-border/50">
         <CardHeader className="space-y-2 text-center">
-          <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-xl bg-primary/10">
-            <Sparkles className="size-6 text-primary" />
+          <div className="mx-auto mb-2 flex size-12 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-white shadow-sm">
+            <img src="/logo.jpg" alt="PrepAI" className="size-full object-cover" />
           </div>
-          <CardTitle className="text-2xl font-bold">Welcome Back</CardTitle>
+          <CardTitle className="text-2xl font-bold">Welcome <span className="text-sky-500">Back</span></CardTitle>
           <CardDescription className="text-base">Sign in to continue your interview journey</CardDescription>
         </CardHeader>
         <form onSubmit={handleLogin}>

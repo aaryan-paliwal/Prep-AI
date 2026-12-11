@@ -10,6 +10,7 @@ import React, {
 import { useRouter } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
+import { BrandHeader } from "@/components/brand-header"
 
 import {
   AlertCircle,
@@ -414,7 +415,8 @@ export default function AnalysisPage() {
   // ============================================================
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-transparent pt-16">
+      <BrandHeader />
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
 
         {/* ======================================================
@@ -423,12 +425,12 @@ export default function AnalysisPage() {
 
         <div className="mb-10">
           <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 bg-primary/10">
-              <Sparkles className="h-5 w-5 text-primary" />
+            <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-white shadow-sm">
+              <img src="/logo.jpg" alt="PrepAI" className="h-full w-full object-cover" />
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-500">
                 AI Career Intelligence
               </p>
 
@@ -440,7 +442,7 @@ export default function AnalysisPage() {
 
           <h1 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             Understand where your resume
-            <span className="text-primary">
+            <span className="text-sky-500">
               {" "}fits best.
             </span>
           </h1>
@@ -491,7 +493,7 @@ export default function AnalysisPage() {
                 RESULT HERO
                 -------------------------------------------------- */}
 
-            <section className="relative overflow-hidden rounded-2xl border border-border/70 bg-card">
+            <section className="relative overflow-hidden rounded-2xl border border-white/30 bg-card/65 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,hsl(var(--primary)/0.14),transparent_35%)]" />
 
               <div className="relative p-6 sm:p-8 lg:p-10">
@@ -571,7 +573,7 @@ export default function AnalysisPage() {
                   CANDIDATE
                   ------------------------------------------------ */}
 
-              <section className="rounded-2xl border border-border/70 bg-card p-6 lg:col-span-1">
+              <section className="rounded-2xl border border-white/30 bg-card/65 p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10 lg:col-span-1">
 
                 <div className="mb-6 flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
@@ -654,7 +656,7 @@ export default function AnalysisPage() {
                   SKILLS
                   ------------------------------------------------ */}
 
-              <section className="rounded-2xl border border-border/70 bg-card p-6 lg:col-span-2">
+              <section className="rounded-2xl border border-white/30 bg-card/65 p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10 lg:col-span-2">
 
                 <div className="mb-6 flex items-center justify-between gap-4">
 
@@ -665,7 +667,7 @@ export default function AnalysisPage() {
 
                     <div>
                       <h3 className="font-semibold">
-                        Skills detected
+                        Skills <span className="text-sky-500">detected</span>
                       </h3>
 
                       <p className="text-xs text-muted-foreground">
@@ -728,7 +730,7 @@ export default function AnalysisPage() {
 
                   <div>
                     <h3 className="text-lg font-semibold">
-                      Ready for your interview?
+                      Ready for your <span className="text-sky-500">interview?</span>
                     </h3>
 
                     <p className="mt-1 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -801,11 +803,11 @@ export default function AnalysisPage() {
                 UPLOAD CARD
                 ================================================== */}
 
-            <section className="rounded-2xl border border-border/70 bg-card p-5 sm:p-7">
+            <section className="rounded-2xl border border-white/30 bg-card/65 p-5 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10 sm:p-7">
 
               <div className="mb-6">
                 <h2 className="text-xl font-semibold">
-                  Upload your resume
+                  Upload your <span className="text-sky-500">resume</span>
                 </h2>
 
                 <p className="mt-1.5 text-sm text-muted-foreground">
@@ -836,14 +838,14 @@ export default function AnalysisPage() {
 
                       <div className="absolute inset-0 animate-ping rounded-full bg-primary/10" />
 
-                      <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/20 bg-background shadow-lg shadow-primary/10">
-                        <Sparkles className="h-7 w-7 animate-pulse text-primary" />
+                      <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-border/80 bg-white shadow-lg">
+                        <img src="/logo.jpg" alt="PrepAI" className="h-full w-full animate-pulse object-cover" />
                       </div>
 
                     </div>
 
                     <h3 className="text-xl font-semibold">
-                      Analyzing your resume
+                      Analyzing your <span className="text-sky-500">resume</span>
                     </h3>
 
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -1014,7 +1016,7 @@ export default function AnalysisPage() {
                       </div>
 
                       <h3 className="mt-6 text-xl font-semibold">
-                        Drop your resume here
+                        Drop your <span className="text-sky-500">resume</span> here
                       </h3>
 
                       <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">
@@ -1140,7 +1142,7 @@ export default function AnalysisPage() {
 
               {/* What happens */}
 
-              <div className="rounded-2xl border border-border/70 bg-card p-6">
+              <div className="rounded-2xl border border-white/30 bg-card/65 p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10">
 
                 <div className="mb-5 flex items-center gap-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10">
@@ -1148,7 +1150,7 @@ export default function AnalysisPage() {
                   </div>
 
                   <h3 className="font-semibold">
-                    What AI analyzes
+                    What <span className="text-sky-500">AI</span> analyzes
                   </h3>
                 </div>
 
@@ -1179,7 +1181,7 @@ export default function AnalysisPage() {
 
               {/* Privacy */}
 
-              <div className="rounded-2xl border border-border/70 bg-card p-6">
+              <div className="rounded-2xl border border-white/30 bg-card/65 p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10">
 
                 <div className="flex gap-3">
 
@@ -1202,7 +1204,7 @@ export default function AnalysisPage() {
 
               {/* Supported files */}
 
-              <div className="rounded-2xl border border-border/70 bg-card p-6">
+              <div className="rounded-2xl border border-white/30 bg-card/65 p-6 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10">
 
                 <div className="flex items-center gap-2">
                   <FileText className="h-4 w-4 text-muted-foreground" />
