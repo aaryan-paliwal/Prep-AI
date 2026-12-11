@@ -7,6 +7,7 @@ import React, {
   useState,
 } from "react"
 
+import { useRouter } from "next/navigation"
 import type { Interview } from "@/models/Interview"
 
 import { Textarea } from "@/components/ui/textarea"
@@ -19,6 +20,7 @@ import {
 
 import {
   Activity,
+  ArrowLeft,
   ArrowRight,
   Brain,
   Check,
@@ -29,6 +31,7 @@ import {
   Mic,
   Mic2,
   Pause,
+  PhoneOff,
   Play,
   Sparkles,
   Volume2,
@@ -63,6 +66,8 @@ interface PracticeSessionProps {
   onPause: () => void
   onResume: () => void
   onNextQuestion: () => void
+  onBack?: () => void
+  onEndInterview?: () => void
 }
 
 // ============================================================
@@ -131,7 +136,10 @@ export default function PracticeSession({
   onPause,
   onResume,
   onNextQuestion,
+  onBack,
+  onEndInterview,
 }: PracticeSessionProps) {
+  const router = useRouter()
   // ==========================================================
   // TIMER
   // ==========================================================
@@ -1110,22 +1118,47 @@ export default function PracticeSession({
   // ==========================================================
 
   return (
-    <main className="flex min-h-full flex-col bg-muted/20">
+    <main className="flex min-h-dvh flex-col bg-transparent lg:h-dvh lg:overflow-hidden">
 
       {/* ====================================================
           TOP INTERVIEW BAR
       ==================================================== */}
 
-      <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur-xl">
+      <header className="shrink-0 z-50 border-b border-white/30 bg-white/55 backdrop-blur-2xl dark:border-white/10 dark:bg-zinc-900/55">
 
-        <div className="mx-auto flex h-16 w-full max-w-[1500px] items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-14 w-full max-w-[1500px] items-center justify-between px-4 sm:px-6 lg:px-8">
 
-          {/* BRAND */}
+          {/* BRAND + BACK */}
 
           <div className="flex items-center gap-3">
 
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
-              <Brain className="h-5 w-5" />
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                stopRecognition(true)
+                if (typeof window !== "undefined" && window.speechSynthesis) {
+                  window.speechSynthesis.cancel()
+                }
+                if (onBack) {
+                  onBack()
+                } else {
+                  router.push("/interview/analysis")
+                }
+              }}
+              className="gap-1.5 px-2.5 text-muted-foreground hover:text-foreground"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span className="hidden sm:inline">Back</span>
+            </Button>
+
+            <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-white shadow-sm">
+              <img
+                src="/logo.jpg"
+                alt="PrepAI"
+                className="h-full w-full object-cover"
+              />
             </div>
 
             <div>
@@ -1225,6 +1258,28 @@ export default function PracticeSession({
               )}
             </Button>
 
+            <Button
+              type="button"
+              variant="destructive"
+              size="sm"
+              onClick={() => {
+                stopRecognition(true)
+                if (typeof window !== "undefined" && window.speechSynthesis) {
+                  window.speechSynthesis.cancel()
+                }
+                if (onEndInterview) {
+                  onEndInterview()
+                } else {
+                  router.push("/dashboard")
+                }
+              }}
+              disabled={loading}
+              className="gap-1.5"
+            >
+              <PhoneOff className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">End Interview</span>
+            </Button>
+
           </div>
 
         </div>
@@ -1267,29 +1322,29 @@ export default function PracticeSession({
           INTERVIEW WORKSPACE
       ==================================================== */}
 
-      <div className="flex-1">
+      <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden">
 
-        <div className="mx-auto w-full max-w-[1500px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
+        <div className="mx-auto flex w-full max-w-[1500px] flex-col px-4 py-4 sm:px-6 lg:h-full lg:px-8 lg:py-3">
 
           {/* ==================================================
               DESKTOP TWO COLUMN INTERVIEW ROOM
           ================================================== */}
 
-          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_420px] xl:grid-cols-[minmax(0,1fr)_480px]">
+          <div className="grid items-start gap-4 lg:h-full lg:min-h-0 lg:items-stretch lg:grid-cols-[minmax(0,1fr)_380px] xl:grid-cols-[minmax(0,1fr)_420px]">
 
             {/* =================================================
                 LEFT — QUESTION + RESPONSE
             ================================================= */}
 
-            <div className="min-w-0 space-y-5">
+            <div className="flex min-w-0 flex-col gap-3 lg:h-full lg:min-h-0">
 
               {/* QUESTION CARD */}
 
-              <section className="overflow-hidden rounded-3xl border bg-background shadow-sm">
+              <section className="shrink-0 overflow-hidden rounded-3xl border border-white/30 bg-card/65 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
 
                 {/* QUESTION HEADER */}
 
-                <div className="border-b px-5 py-4 sm:px-7">
+                <div className="border-b px-5 py-2.5 sm:px-6">
 
                   <div className="flex items-center justify-between gap-4">
 
@@ -1338,17 +1393,17 @@ export default function PracticeSession({
 
                 {/* QUESTION BODY */}
 
-                <div className="px-5 py-7 sm:px-7 sm:py-9">
+                <div className="px-5 py-3.5 sm:px-6 sm:py-4">
 
                   <div className="max-w-4xl">
 
-                    <p className="text-xl font-semibold leading-8 tracking-tight sm:text-2xl lg:text-[26px] lg:leading-9">
+                    <p className="text-lg font-semibold leading-7 tracking-tight sm:text-xl lg:text-[22px] lg:leading-8">
                       {currentQuestion}
                     </p>
 
-                    <div className="mt-5 flex items-start gap-3 rounded-2xl bg-muted/40 p-4">
+                    <div className="mt-3 flex items-start gap-2.5 rounded-2xl bg-muted/40 p-3">
 
-                      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-background">
+                      <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-background">
 
                         <Sparkles className="h-3.5 w-3.5 text-primary" />
 
@@ -1360,7 +1415,7 @@ export default function PracticeSession({
                           Interview guidance
                         </p>
 
-                        <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                        <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
                           Explain your reasoning clearly. Use examples where relevant and communicate your approach rather than only giving the final answer.
                         </p>
 
@@ -1376,11 +1431,11 @@ export default function PracticeSession({
 
               {/* RESPONSE CARD */}
 
-              <section className="overflow-hidden rounded-3xl border bg-background shadow-sm">
+              <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-white/30 bg-card/65 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
 
                 {/* RESPONSE HEADER */}
 
-                <div className="flex items-center justify-between border-b px-5 py-4 sm:px-7">
+                <div className="flex shrink-0 items-center justify-between border-b px-5 py-2.5 sm:px-6">
 
                   <div className="flex items-center gap-3">
 
@@ -1421,10 +1476,10 @@ export default function PracticeSession({
 
                 {/* RESPONSE BODY */}
 
-                <div className="p-5 sm:p-7">
+                <div className="flex min-h-0 flex-1 flex-col p-3.5 sm:p-4">
 
                   <div
-                    className={`relative overflow-hidden rounded-2xl border transition-all duration-300 ${
+                    className={`relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border transition-all duration-300 ${
                       isRecording
                         ? "border-red-500/40 bg-red-500/[0.025] shadow-sm shadow-red-500/10"
                         : "bg-muted/20"
@@ -1456,13 +1511,13 @@ export default function PracticeSession({
                         isPaused ||
                         loading
                       }
-                      rows={9}
-                      className="min-h-[220px] resize-none border-0 bg-transparent p-5 pb-14 text-sm leading-7 shadow-none focus-visible:ring-0"
+                      rows={4}
+                      className="min-h-[120px] flex-1 resize-none border-0 bg-transparent p-4 pb-12 text-sm leading-6 shadow-none focus-visible:ring-0 lg:min-h-0"
                     />
 
                     {/* VOICE TIP BANNER */}
 
-                    <div className="mx-4 mb-14 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+                    <div className="mx-3 mb-11 shrink-0 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-[11px] text-amber-700 dark:text-amber-300">
                       Take your time — the mic won&apos;t cut you off. Say{" "}
                       <span className="font-semibold">&ldquo;Next question&rdquo;</span> or{" "}
                       <span className="font-semibold">&ldquo;That&apos;s my answer&rdquo;</span>, or click{" "}
@@ -1511,7 +1566,7 @@ export default function PracticeSession({
 
                   {/* RESPONSE STATUS */}
 
-                  <div className="mt-4 flex min-h-5 items-center justify-between gap-4">
+                  <div className="mt-2.5 flex min-h-5 shrink-0 items-center justify-between gap-4">
 
                     <div className="flex items-center gap-2 text-xs">
 
@@ -1609,11 +1664,11 @@ export default function PracticeSession({
 
               {/* INTERVIEW TIP */}
 
-              <div className="flex items-start gap-3 rounded-2xl border border-primary/10 bg-primary/[0.025] p-4">
+              <div className="flex shrink-0 items-start gap-2.5 rounded-2xl border border-primary/10 bg-primary/[0.025] px-4 py-2.5">
 
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
 
-                  <Sparkles className="h-4 w-4" />
+                  <Sparkles className="h-3.5 w-3.5" />
 
                 </div>
 
@@ -1623,7 +1678,7 @@ export default function PracticeSession({
                     Interview tip
                   </p>
 
-                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                  <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
                     Structure your answer using a clear approach. For behavioral questions, consider using STAR. For technical questions, explain your assumptions, approach, complexity, and trade-offs.
                   </p>
 
@@ -1637,19 +1692,19 @@ export default function PracticeSession({
                 RIGHT — PrepAI
             ================================================= */}
 
-            <aside className="lg:sticky lg:top-24">
+            <aside className="flex flex-col gap-3 lg:h-full lg:min-h-0">
 
-              <section className="relative overflow-hidden rounded-3xl border bg-background shadow-sm">
+              <section className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-white/30 bg-card/65 shadow-[0_8px_32px_rgba(15,23,42,0.06)] backdrop-blur-xl dark:border-white/10 dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
 
                 {/* TOP STATUS */}
 
-                <div className="relative z-10 flex items-center justify-between border-b px-5 py-4">
+                <div className="relative z-10 flex shrink-0 items-center justify-between border-b px-5 py-3">
 
                   <div className="flex items-center gap-3">
 
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-white shadow-sm">
 
-                      <Brain className="h-4 w-4" />
+                      <img src="/logo.jpg" alt="PrepAI" className="h-full w-full object-cover" />
 
                     </div>
 
@@ -1681,7 +1736,7 @@ export default function PracticeSession({
 
                 {/* AI VISUAL AREA */}
 
-                <div className="relative flex min-h-[390px] flex-col items-center justify-center overflow-hidden bg-muted/20 px-6 py-10">
+                <div className="relative flex min-h-[260px] flex-1 flex-col items-center justify-center overflow-hidden bg-muted/20 px-5 py-4 lg:min-h-0">
 
                   {/* BACKGROUND */}
 
@@ -1722,7 +1777,7 @@ export default function PracticeSession({
                     {/* OUTER AVATAR */}
 
                     <div
-                      className={`relative flex h-36 w-36 items-center justify-center rounded-full border-2 transition-all duration-500 ${
+                      className={`relative flex h-28 w-28 items-center justify-center rounded-full border-2 transition-all duration-500 ${
                         isSpeaking
                           ? "border-primary/40 bg-primary/10 shadow-2xl shadow-primary/10"
                           : isRecording
@@ -1734,7 +1789,7 @@ export default function PracticeSession({
                       {/* INNER CORE */}
 
                       <div
-                        className={`flex h-24 w-24 items-center justify-center rounded-full transition-all duration-500 ${
+                        className={`flex h-20 w-20 items-center justify-center rounded-full transition-all duration-500 ${
                           isSpeaking
                             ? "bg-primary text-primary-foreground shadow-xl shadow-primary/30"
                             : "bg-muted text-muted-foreground"
@@ -1767,12 +1822,12 @@ export default function PracticeSession({
 
                   {/* AI NAME */}
 
-                  <div className="relative z-10 mt-8 text-center">
+                  <div className="relative z-10 mt-4 text-center">
 
                     <div className="flex items-center justify-center gap-2">
 
                       <h2 className="text-lg font-semibold">
-                        PrepAI
+                        Prep<span className="text-sky-500">AI</span>
                       </h2>
 
                       <CheckCircle2 className="h-4 w-4 text-emerald-500" />
@@ -1787,7 +1842,7 @@ export default function PracticeSession({
 
                   {/* STATUS */}
 
-                  <div className="relative z-10 mt-5">
+                  <div className="relative z-10 mt-3">
 
                     <div className="inline-flex items-center gap-2 rounded-full border bg-background/80 px-4 py-2 text-[11px] shadow-sm backdrop-blur">
 
@@ -1832,7 +1887,7 @@ export default function PracticeSession({
                   {/* VOICE VISUALIZER */}
 
                   {isSpeaking && (
-                    <div className="relative z-10 mt-7 flex h-7 items-center justify-center gap-1">
+                    <div className="relative z-10 mt-4 flex h-6 items-center justify-center gap-1">
 
                       {Array.from({
                         length: 22,
@@ -1858,7 +1913,7 @@ export default function PracticeSession({
 
                 {/* AI FOOTER */}
 
-                <div className="border-t px-5 py-4">
+                <div className="shrink-0 border-t px-5 py-2.5">
 
                   <div className="flex items-center justify-between">
 
@@ -1894,9 +1949,9 @@ export default function PracticeSession({
 
               {/* SESSION INFO */}
 
-              <div className="mt-4 grid grid-cols-2 gap-3">
+              <div className="grid shrink-0 grid-cols-2 gap-3">
 
-                <div className="rounded-2xl border bg-background p-4">
+                <div className="rounded-2xl border border-white/30 bg-card/65 p-3 shadow-sm backdrop-blur-xl dark:border-white/10">
 
                   <div className="flex items-center gap-2">
 
@@ -1908,13 +1963,13 @@ export default function PracticeSession({
 
                   </div>
 
-                  <p className="mt-2 font-mono text-sm font-semibold">
+                  <p className="mt-1 font-mono text-sm font-semibold">
                     {minutes}:{seconds}
                   </p>
 
                 </div>
 
-                <div className="rounded-2xl border bg-background p-4">
+                <div className="rounded-2xl border border-white/30 bg-card/65 p-3 shadow-sm backdrop-blur-xl dark:border-white/10">
 
                   <div className="flex items-center gap-2">
 
@@ -1926,7 +1981,7 @@ export default function PracticeSession({
 
                   </div>
 
-                  <p className="mt-2 text-sm font-semibold">
+                  <p className="mt-1 text-sm font-semibold">
                     {questionNumber}{" "}
                     <span className="font-normal text-muted-foreground">
                       / {totalQuestions}
@@ -1949,9 +2004,9 @@ export default function PracticeSession({
           BOTTOM ACTION BAR
       ==================================================== */}
 
-      <div className="sticky bottom-0 z-40 border-t bg-background/95 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] backdrop-blur-xl">
+      <div className="shrink-0 z-40 border-t border-white/30 bg-white/55 shadow-[0_-4px_20px_rgba(0,0,0,0.04)] backdrop-blur-2xl dark:border-white/10 dark:bg-zinc-900/55">
 
-        <div className="mx-auto flex w-full max-w-[1500px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-[1500px] items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8">
 
           {/* LEFT STATUS */}
 
@@ -2041,7 +2096,7 @@ export default function PracticeSession({
               isPaused ||
               !answer.trim()
             }
-            className="ml-auto h-11 min-w-[190px] rounded-xl px-5 shadow-sm"
+            className="ml-auto h-10 min-w-[190px] rounded-xl px-5 shadow-sm"
           >
 
             {loading ? (

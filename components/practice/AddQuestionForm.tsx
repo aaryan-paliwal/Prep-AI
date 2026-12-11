@@ -187,8 +187,8 @@ export default function AddQuestionForm({ onAddQuestion, onStart, questions }: A
        {/* My Question Set */}
 {questions.length > 0 && (
   <div className="mt-20">
-    <h3 className="text-3xl font-bold mb-8 text-center bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">
-      🧠 My Question Set
+    <h3 className="text-3xl font-bold mb-8 text-center text-foreground">
+      🧠 My <span className="text-sky-500">Question Set</span>
     </h3>
 
     <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">

@@ -79,7 +79,7 @@ export function CandidateTable() {
       <CardHeader>
         <div className="flex items-end justify-between gap-4">
           <div>
-            <CardTitle>Candidates</CardTitle>
+            <CardTitle><span className="text-sky-500">Candidates</span></CardTitle>
             <CardDescription>Sorted by score. Search by name/email.</CardDescription>
           </div>
           <Input

@@ -30,7 +30,13 @@ export function WelcomeBackModal() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Welcome back</DialogTitle>
+          <div className="mb-2 flex items-center gap-2">
+            <div className="flex size-7 items-center justify-center overflow-hidden rounded-lg border border-border/80 bg-white shadow-sm">
+              <img src="/logo.jpg" alt="PrepAI" className="size-full object-cover" />
+            </div>
+            <span className="text-sm font-semibold tracking-tight">PrepAI.</span>
+          </div>
+          <DialogTitle>Welcome <span className="text-sky-500">back</span></DialogTitle>
           <DialogDescription>
             You have an interview in progress. Would you like to resume or start over?
           </DialogDescription>

@@ -135,7 +135,7 @@ export const QuestionCard = ({
 
         {question.correction && (
           <div className="border-l-4 border-primary pl-4 py-3 bg-primary/5 rounded-r-lg">
-            <h4 className="font-semibold text-sm text-primary mb-2">
+            <h4 className="font-semibold text-sm text-sky-500 mb-2">
               AI Correct Answer
             </h4>
 

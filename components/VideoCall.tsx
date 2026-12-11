@@ -114,7 +114,8 @@ export default function VideoCall({ onError }: VideoCallProps) {
               className="w-full h-full object-contain"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <div className="absolute bottom-6 left-6 backdrop-blur-glass bg-gradient-glass rounded-xl px-4 py-2 shadow-glass border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div className="absolute bottom-6 left-6 flex items-center gap-2 backdrop-blur-glass bg-gradient-glass rounded-xl px-4 py-2 shadow-glass border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <img src="/logo.jpg" alt="PrepAI" className="size-4 rounded-sm object-cover" />
               <span className="text-white text-sm font-medium">PrepAI</span>
             </div>
           </div>
@@ -168,7 +169,8 @@ export default function VideoCall({ onError }: VideoCallProps) {
               className="w-full h-full object-contain"
             />
             <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300" />
-            <div className="absolute bottom-2 left-2 backdrop-blur-glass bg-gradient-glass rounded-lg px-2 py-1 shadow-glass border border-white/10">
+            <div className="absolute bottom-2 left-2 flex items-center gap-1.5 backdrop-blur-glass bg-gradient-glass rounded-lg px-2 py-1 shadow-glass border border-white/10">
+              <img src="/logo.jpg" alt="PrepAI" className="size-3.5 rounded-sm object-cover" />
               <span className="text-white text-xs font-medium">PrepAI</span>
             </div>
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">

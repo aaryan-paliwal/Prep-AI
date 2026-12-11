@@ -6,17 +6,20 @@ import Image from "next/image"
 export function FeatureCards() {
   const features = [
     {
-      title: "Lightning-fast UX",
+      title: "Lightning-fast",
+      accent: "UX",
       desc: "Clean, minimal UI with instant feedback. Built mobile-first with smooth micro-interactions.",
       img: "/clean-ui-overview.jpg",
     },
     {
-      title: "Crystal-clear timing",
+      title: "Crystal-clear",
+      accent: "timing",
       desc: "Per-question timers that adapt by difficulty and auto-submit to keep interviews on track.",
       img: "/timer-controls.jpg",
     },
     {
-      title: "Insightful scoring",
+      title: "Insightful",
+      accent: "scoring",
       desc: "AI evaluates responses, generates summaries, and ranks candidates so you can decide faster.",
       img: "/scoring-summary.jpg",
     },
@@ -26,7 +29,9 @@ export function FeatureCards() {
       {features.map((f) => (
         <Card key={f.title} className="flex flex-col overflow-hidden">
           <CardHeader>
-            <CardTitle className="text-base md:text-lg">{f.title}</CardTitle>
+            <CardTitle className="text-base md:text-lg">
+              {f.title} <span className="text-sky-500">{f.accent}</span>
+            </CardTitle>
             <CardDescription>{f.desc}</CardDescription>
           </CardHeader>
           <CardContent className="mt-auto">

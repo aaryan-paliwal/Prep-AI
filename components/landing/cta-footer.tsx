@@ -8,8 +8,14 @@ export function CTAFooter() {
     <section className="mt-12 md:mt-16 border-t border-border bg-primary text-primary-foreground">
       <div className="container mx-auto px-4 py-12 md:py-16 grid md:grid-cols-2 gap-8 items-center">
         <div>
+          <div className="mb-3 flex items-center gap-2">
+            <div className="flex size-7 items-center justify-center overflow-hidden rounded-lg border border-border/80 bg-white shadow-sm">
+              <img src="/logo.jpg" alt="PrepAI" className="size-full object-cover" />
+            </div>
+            <span className="text-base font-semibold tracking-tight">PrepAI.</span>
+          </div>
           <h2 className="text-balance text-2xl md:text-3xl font-semibold tracking-tight">
-            Ready to try a smarter interview?
+            Ready to try a <span className="text-sky-500">smarter interview?</span>
           </h2>
           <p className="text-pretty opacity-90 mt-2 md:mt-3">
             Start an AI-driven session in seconds or jump into the dashboard to review candidates.

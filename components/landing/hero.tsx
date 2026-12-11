@@ -15,7 +15,7 @@ export function Hero() {
             New • Timed AI Scoring
           </Badge>
           <h1 className="text-balance text-3xl md:text-5xl font-semibold tracking-tight">
-            Ace technical interviews with an AI co-interviewer
+            Ace technical interviews with an <span className="text-sky-500">AI co-interviewer</span>
           </h1>
           <p className="text-pretty text-base md:text-lg opacity-80">
             Upload a resume, auto-fill details, and face a 6-question session that adapts from Easy to Hard. Real-time

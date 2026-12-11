@@ -19,7 +19,7 @@ export function PreviewTabs() {
         <TabsContent value="interview" className="mt-6">
           <Card>
             <CardHeader>
-              <CardTitle>Candidate Chat</CardTitle>
+              <CardTitle>Candidate <span className="text-sky-500">Chat</span></CardTitle>
               <CardDescription>Resume upload, field validation, timed questions, and progress.</CardDescription>
             </CardHeader>
             <CardContent className="grid md:grid-cols-2 gap-6">
@@ -46,7 +46,7 @@ export function PreviewTabs() {
         <TabsContent value="interviewer" className="mt-6">
           <Card>
             <CardHeader>
-              <CardTitle>Interviewer Dashboard</CardTitle>
+              <CardTitle>Interviewer <span className="text-sky-500">Dashboard</span></CardTitle>
               <CardDescription>Ranked candidates with per-question scoring and AI summary.</CardDescription>
             </CardHeader>
             <CardContent className="grid md:grid-cols-2 gap-6">

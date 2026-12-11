@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 import {
   ArrowRight,
@@ -31,6 +31,9 @@ import type { User } from "@/models/User"
 
 export function BrandHeader() {
   const router = useRouter()
+  const pathname = usePathname()
+  const isLanding = pathname === "/"
+  const isInterview = pathname === "/interview"
   const { resolvedTheme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
   const [user, setUser] = useState<User | null>(null)
@@ -101,6 +104,10 @@ export function BrandHeader() {
         .join("")
     : ""
 
+  if (isInterview) {
+    return null
+  }
+
   return (
     <header className="fixed left-0 right-0 top-0 z-[100] transition-all duration-300">
       <div
@@ -108,19 +115,22 @@ export function BrandHeader() {
           mx-auto flex h-14 max-w-7xl items-center justify-between
           px-4 transition-all duration-300
           md:h-16 md:px-5
+          mt-2.5 rounded-2xl border backdrop-blur-2xl
           ${
             scrolled
-              ? "mt-3 rounded-2xl border border-border/80 bg-background/85 shadow-lg backdrop-blur-2xl"
-              : "mt-0 rounded-none border border-transparent bg-transparent"
+              ? "border-white/35 bg-white/70 shadow-[0_8px_32px_rgba(15,23,42,0.12)] dark:border-white/15 dark:bg-zinc-900/75 dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+              : "border-white/25 bg-white/50 shadow-[0_8px_32px_rgba(15,23,42,0.06)] dark:border-white/10 dark:bg-zinc-900/45 dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
           }
         `}
       >
         {/* Brand */}
         <Link href="/" className="group flex items-center gap-2.5">
-          <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-xl border border-violet-500/25 bg-violet-500/10">
-            <Sparkles className="relative z-10 size-4 text-violet-500 dark:text-violet-400 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
-            <span className="absolute inset-0 rounded-xl bg-violet-500/10 opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-100" />
-            <span className="absolute inset-0 rounded-xl border border-violet-400/0 transition-all duration-500 group-hover:scale-110 group-hover:border-violet-400/30" />
+          <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-xl border border-border/80 bg-white shadow-sm">
+            <img
+              src="/logo.jpg"
+              alt="PrepAI"
+              className="size-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
           </div>
 
           <span className="text-lg font-semibold tracking-[-0.04em] text-foreground">
@@ -128,65 +138,70 @@ export function BrandHeader() {
           </span>
         </Link>
 
-        {/* Navigation */}
-        <nav className="hidden items-center gap-1 rounded-full border border-border/80 bg-card/80 p-1 shadow-lg backdrop-blur-xl md:flex">
-          {[
-            ["/", "Home"],
-            ["#how", "How it works"],
-            ["#signal", "Signal"],
-            ["#why", "Why PrepAI"],
-          ].map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              className="
-                relative rounded-full px-4 py-2 text-xs text-muted-foreground
-                transition-all duration-300
-                hover:bg-violet-500/10
-                hover:text-foreground
-              "
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
+        {/* Navigation (Landing page only) */}
+        {isLanding && (
+          <nav className="hidden items-center gap-1 rounded-full border border-white/30 bg-white/45 p-1 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-zinc-900/45 md:flex">
+            {[
+              ["/", "Home"],
+              ["#how", "How it works"],
+              ["#signal", "Signal"],
+              ["#why", "Why PrepAI"],
+            ].map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
+                className="
+                  relative rounded-full px-4 py-2 text-xs text-muted-foreground
+                  transition-all duration-300
+                  hover:bg-violet-500/10
+                  hover:text-foreground
+                "
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        )}
 
         {/* Actions + Theme Toggle + Circular User Profile */}
         <div className="flex items-center gap-2">
-          <Button
-            asChild
-            variant="ghost"
-            className="
-              hidden rounded-full px-4 text-xs
-              text-muted-foreground
-              transition-all duration-300
-              hover:bg-accent
-              hover:text-foreground
-              md:inline-flex
-            "
-          >
-            <Link href="/practice">Practice</Link>
-          </Button>
+          {isLanding && (
+            <>
+              <Button
+                asChild
+                variant="ghost"
+                className="
+                  hidden rounded-full px-4 text-xs
+                  text-muted-foreground
+                  transition-all duration-300
+                  hover:bg-accent
+                  hover:text-foreground
+                  md:inline-flex
+                "
+              >
+                <Link href="/practice">Practice</Link>
+              </Button>
 
-          <Button
-            asChild
-            className="
-              group rounded-full
-              bg-violet-600 px-4 py-2
-              text-xs font-semibold text-white
-              shadow-[0_0_25px_rgba(139,92,246,0.25)]
-              transition-all duration-300
-              hover:-translate-y-0.5
-              hover:bg-violet-500
-              hover:shadow-[0_0_35px_rgba(139,92,246,0.45)]
-              sm:px-5 sm:py-2.5
-            "
-          >
-            <Link href="/interview/analysis">
-              Start Interview
-              <ArrowRight className="ml-1.5 size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </Button>
+              <Button
+                asChild
+                className="
+                  group rounded-full
+                  bg-violet-500 px-4 py-2
+                  text-xs font-semibold text-white
+                  shadow-sm
+                  transition-all duration-300
+                  hover:-translate-y-0.5
+                  hover:bg-violet-400
+                  sm:px-5 sm:py-2.5
+                "
+              >
+                <Link href="/interview/analysis">
+                  Start Interview
+                  <ArrowRight className="ml-1.5 size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+              </Button>
+            </>
+          )}
 
           {/* Light / Dark Mode Toggle */}
           <Button
@@ -196,7 +211,7 @@ export function BrandHeader() {
             onClick={toggleTheme}
             aria-label="Toggle color theme"
             title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="size-9 rounded-full border-border/80 bg-card/80 text-foreground backdrop-blur-xl transition hover:bg-accent"
+            className="size-9 rounded-full border-white/30 bg-white/50 text-foreground backdrop-blur-xl transition hover:bg-accent dark:border-white/10 dark:bg-zinc-900/50"
           >
             {mounted ? (
               isDark ? (
@@ -218,7 +233,7 @@ export function BrandHeader() {
                 size="icon"
                 aria-label="User profile menu"
                 title={user ? user.name : "Account"}
-                className="size-9 rounded-full border-border/80 bg-card/80 p-0 text-foreground backdrop-blur-xl transition hover:bg-accent"
+                className="size-9 rounded-full border-white/30 bg-white/50 p-0 text-foreground backdrop-blur-xl transition hover:bg-accent dark:border-white/10 dark:bg-zinc-900/50"
               >
                 <span className="flex size-7 items-center justify-center rounded-full bg-violet-600 text-[11px] font-semibold text-white">
                   {initials || <UserIcon className="size-3.5" />}

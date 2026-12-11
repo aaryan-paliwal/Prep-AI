@@ -130,7 +130,7 @@ export function ResumeUpload({ onExtract }: ResumeUploadProps) {
 
       {isMissingFields && (
         <form onSubmit={handleManualSubmit} className="grid gap-4 border-t pt-4">
-          <h3 className="text-sm font-medium">Please provide missing details</h3>
+          <h3 className="text-sm font-medium">Please provide <span className="text-sky-500">missing details</span></h3>
           {!extractedData.name && (
             <div className="grid gap-1">
               <Label htmlFor="name">Name</Label>
