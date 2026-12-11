@@ -12,9 +12,9 @@ export const metadata: Metadata = {
   title: "Prep AI",
   description: "AI-powered resume analysis, mock interviews, and real-time answer evaluation.",
   icons: {
-    icon: [{ url: "/logo.jpg?v=2", type: "image/jpeg" }],
-    shortcut: [{ url: "/logo.jpg?v=2", type: "image/jpeg" }],
-    apple: [{ url: "/logo.jpg?v=2", type: "image/jpeg" }],
+    icon: [{ url: "/logo-circle.png?v=3", type: "image/png" }],
+    shortcut: [{ url: "/logo-circle.png?v=3", type: "image/png" }],
+    apple: [{ url: "/logo-circle.png?v=3", type: "image/png" }],
   },
 }
 
