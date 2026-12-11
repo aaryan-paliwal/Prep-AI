@@ -519,18 +519,34 @@ export async function generatePracticeQuestions(
   const cleanRole =
     role.trim()
 
+  const focusAngles = [
+    "practical debugging, edge cases, and real-world trade-offs",
+    "architecture, scalability, and performance optimization",
+    "reliability, testing strategies, and production incident handling",
+    "core internals, memory/latency behavior, and design patterns",
+    "security, data integrity, and maintainability at scale",
+    "API/interface design, observability, and bottleneck analysis",
+  ]
+  const chosenAngle =
+    focusAngles[Math.floor(Math.random() * focusAngles.length)]
+  const variationSeed = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
+
   const prompt = `
 You are a senior technical interviewer.
 
-Generate interview questions strictly for this role:
+Generate a fresh, non-repetitive set of interview questions strictly for this role:
 
 "${cleanRole}"
+
+Session variation: ${variationSeed}
+Primary emphasis for this session: ${chosenAngle}
 
 Rules:
 
 - Questions must match the role exactly.
 - Do not ask unrelated technology questions.
 - Questions should test real interview knowledge.
+- Avoid overly cliché textbook opener questions; vary topics across the role's ecosystem.
 - Easy questions test fundamentals.
 - Medium questions test practical understanding.
 - Hard questions test advanced concepts.
